@@ -1,4 +1,5 @@
 ﻿using System.Security.Cryptography;
+using System.Text;
 
 namespace Password_Generator
 {
@@ -13,16 +14,18 @@ namespace Password_Generator
 
             const string pool = lower + upper + digits + symbols;
             int length = 16;
-            string password = "";
+            StringBuilder sb = new StringBuilder(capacity:16);
+            
 
             for (int i = 0; i < length; i++)
             {
                 var index = RandomNumberGenerator.GetInt32(pool.Length);
-                password += pool[index];
+                sb.Append(pool[index]);
             }
             
-            Console.WriteLine($"Here is your new Password: {password}");
-            
+            // string password = sb.ToString();
+            // Console.WriteLine(password);
+            Console.WriteLine($"Here is your new Password: {sb}");
         }
     }
 }
