@@ -13,10 +13,15 @@ namespace Password_Generator
             const string symbols = "!@#$%^&*()-_=+[]{};:,.<>?/|~";
 
             const string pool = lower + upper + digits + symbols;
-            int length = 16;
+            int length;
             StringBuilder sb = new StringBuilder(capacity:16);
             
-
+            Console.WriteLine("Enter the length of Password: ");
+            while (!int.TryParse(Console.ReadLine() ?? string.Empty, out length) || length < 8)
+            {
+                Console.WriteLine("Should be a number and at least length of 8 characters!");
+            }
+            
             for (int i = 0; i < length; i++)
             {
                 var index = RandomNumberGenerator.GetInt32(pool.Length);
