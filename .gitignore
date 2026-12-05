@@ -1,5 +1,40 @@
+# --- Build output ---
 bin/
 obj/
-/packages/
-riderModule.iml
-/_ReSharper.Caches/
+[Dd]ebug/
+[Rr]elease/
+publish/
+*.dll
+*.exe
+*.pdb
+
+# --- Rider / JetBrains ---
+.idea/
+*.sln.iml
+*.DotSettings.user
+
+# --- VS Code ---
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+
+# --- Visual Studio ---
+.vs/
+*.user
+*.suo
+
+# --- NuGet ---
+*.nupkg
+packages/
+
+# --- Tests / coverage ---
+TestResults/
+coverage*/
+*.coverage
+
+# --- Secrets / local config ---
+.env
+appsettings.*.local.json
+secrets.json
+
+# --- OS
